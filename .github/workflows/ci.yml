@@ -1,0 +1,16 @@
+name:
+
+on:
+  push
+
+env:
+  APP_NAME: myapp
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: echo $APP_NAME
