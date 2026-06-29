@@ -1,26 +1,29 @@
-name: CI Pipeline
+name: ADVANCED CI 
 
 on:
-  push
+  push:
 
-env:
+env: 
   APP_NAME: myapp
-  
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v4
-
       - run: echo $APP_NAME
-
-      -  run: echo ${{ secrets.MY_PASSWORD}}
-
-      - run: echo "Hello Artifact" > report.txt
-
+      - run: echo ${{ secrets.MY_PASSWORD }}
+      - run: docker build -t $APP_NAME .
+      - run: echo "HELLO ARTIFACT" . report.txt
       - uses: actions/upload-artifact@v4
         with:
           name: my-report
           path: report.txt
+
+
+
+
+
+
 
